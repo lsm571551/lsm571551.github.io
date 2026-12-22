@@ -1,0 +1,80 @@
+{
+  "brand": "Night Watch ER Assistant",
+  "networks": [
+    {
+      "name": "pettrip_vet",
+      "front_man": "pettrip_vet_triage_nurse",
+      "hocon": "./pettrip_vet.network.json",
+      "description": "Read the live wait at two 24-hour emergency clinics, sort a symptom into a level with the first steps, and start an emergency intake.",
+      "tags": [
+        "agentified-website",
+        "pet-travel",
+        "multi-site"
+      ],
+      "sample_queries": [
+        "What is the wait at the emergency clinic right now?",
+        "My dog has been vomiting since this morning and his gums look pale. How urgent is that?",
+        "She ate a bar of chocolate an hour ago. What do I do first?",
+        "Start an intake at Night Watch ER: Mochi, 6 kg, vomiting and very quiet, arriving in 15 minutes. I'm Jiwon, 010-2345-6789.",
+        "My cat has been scratching his ear for two days. Should we come in tonight?"
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://api.otari.ai/api/v1",
+    "mock": false,
+    "byok_router": "https://api.otari.ai/api/v1"
+  },
+  "allowed_peers": [],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "This site makes no partner calls. It is called by PetTrip Stay, and its read actions run in the caller's browser."
+  },
+  "agent_mcp": {
+    "protocol": "nsdeploy-agent-mcp/v1",
+    "network": "pettrip_vet",
+    "front_man": "pettrip_vet_triage_nurse",
+    "available": false,
+    "reason": "This is a static bundle; a public MCP facade requires an application host."
+  },
+  "theme": {
+    "primary": "#1d5f7a"
+  },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [
+      {
+        "network": "pettrip_vet",
+        "front_man": "pettrip_vet_triage_nurse",
+        "aliases": [
+          "pettrip_vet",
+          "pettrip_vet_triage_nurse"
+        ],
+        "url": "pettrip_vet"
+      }
+    ],
+    "imports": [],
+    "link_updates": {
+      "mode": "browser-local"
+    }
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": false,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "public_mcp_facade": false
+  },
+  "actions": {
+    "version": 1,
+    "module": "./site-actions.js",
+    "bridge": "./bridge/action-bridge.html",
+    "agentTools": [
+      "get_vet_state",
+      "triage_symptoms",
+      "checkin_emergency"
+    ]
+  }
+}

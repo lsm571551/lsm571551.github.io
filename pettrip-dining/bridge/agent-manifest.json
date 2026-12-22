@@ -1,0 +1,11 @@
+{
+  "networks": [
+    {
+      "name": "pettrip_dining"
+    }
+  ],
+  "actions": {
+    "version": 1,
+    "module": "./bridge-actions.js"
+  }
+}

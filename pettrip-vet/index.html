@@ -1,0 +1,234 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Night Watch ER: a 24-hour emergency vet in Seoul with a live wait time, a symptom triage built on the clinic's red-flag list, and an emergency intake reference. Linked with PetTrip Stay and PetTable Seoul.">
+    <title>Night Watch ER · 24-hour emergency vet, wait time and triage</title>
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="styles.css">
+    <script type="module" src="js/app.js"></script>
+    <script type="module" src="site.js"></script>
+  </head>
+  <body>
+    <a class="skip" href="#desk">Skip to the triage desk</a>
+    <header class="site-header">
+      <a class="brand" href="index.html">
+        <span class="brand-mark" aria-hidden="true">✚</span>
+        <span>Night Watch <em>ER</em></span>
+      </a>
+      <nav aria-label="Main navigation">
+        <a href="#desk">Triage desk</a>
+        <a href="#clinics">Clinics</a>
+        <a href="#triage">Symptom check</a>
+        <a href="#intake">Intake</a>
+        <a href="../index.html">PetTrip Stay ↗</a>
+        <a href="../pettrip-dining/index.html">Dining ↗</a>
+      </nav>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div class="hero-copy">
+          <p class="eyebrow">Open 24 hours · Seoul · <span id="hero-clock">—</span></p>
+          <h1>When it cannot<br>wait until morning.</h1>
+          <p class="lede">
+            Two emergency clinics, the wait at each one right now, and a symptom check built on the clinic's own
+            red-flag list. If the answer is "go now", the page says so plainly and starts the intake.
+          </p>
+          <div class="hero-actions">
+            <a class="button" href="#triage">Check a symptom</a>
+            <a class="button ghost" href="#intake">Start an intake</a>
+          </div>
+          <p class="demo-note">
+            Demo site: the clinics, waits and intakes are simulated in this page and disappear on refresh. For a
+            real emergency, call the clinic.
+          </p>
+        </div>
+        <div class="network-map" aria-label="This site and its partners">
+          <article class="map-card here">
+            <p class="map-tag">Shortest wait now</p>
+            <h2 id="hero-wait">—</h2>
+            <p>Estimated from tonight's queue, refreshed with the hour.</p>
+            <p class="map-stat">Open 24h · surgery on site</p>
+          </article>
+          <article class="map-card">
+            <p class="map-tag">Partner · stay</p>
+            <h2>PetTrip Stay</h2>
+            <p>Rooms graded for dogs, for after the emergency.</p>
+            <p class="map-stat"><a href="../index.html">Check rooms ↗</a></p>
+          </article>
+          <article class="map-card">
+            <p class="map-tag">Partner · dining</p>
+            <h2>PetTable Seoul</h2>
+            <p>Pet-friendly tables when the dog is well again.</p>
+            <p class="map-stat"><a href="../pettrip-dining/index.html">Check tables ↗</a></p>
+          </article>
+        </div>
+      </section>
+
+      <section id="desk" class="desk" aria-labelledby="desk-heading">
+        <div class="desk-heading">
+          <div>
+            <p class="eyebrow">Night Watch triage desk</p>
+            <h2 id="desk-heading">Ask Night Watch</h2>
+          </div>
+          <p class="desk-note">
+            The assistant reads the two clinics, the live wait and the red-flag list, sorts a symptom into a
+            level, and starts an intake — after you confirm the summary it will send.
+          </p>
+        </div>
+        <p id="assistant-status" role="status" class="assistant-status">
+          Connecting the assistant… If this message stays, the assistant could not load. You can still check a
+          symptom and start an intake on the page.
+        </p>
+        <div id="agent-app">
+          <div data-ns-slot="header"></div>
+          <div class="assistant-tools">
+            <div data-ns-slot="agents"></div>
+            <details class="assistant-settings">
+              <summary>⚙ AI model settings</summary>
+              <div data-ns-slot="settings"></div>
+            </details>
+          </div>
+          <div data-ns-slot="chat"></div>
+        </div>
+      </section>
+
+      <section id="clinics" class="section" aria-labelledby="clinics-heading">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">Where to go</p>
+            <h2 id="clinics-heading">Two clinics, both open all night</h2>
+          </div>
+          <p class="section-note">
+            The wait moves with the hour: longer in the evening and after midnight, shorter in the early morning.
+            A new intake in this tab adds to its clinic's queue, as it would in the clinic.
+          </p>
+        </div>
+        <div id="clinic-list" class="room-list"></div>
+      </section>
+
+      <section id="triage" class="section" aria-labelledby="triage-heading">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">Step 1 · how urgent</p>
+            <h2 id="triage-heading">Check the symptom</h2>
+          </div>
+          <p class="section-note">
+            Describe what you see in plain words. The page matches the clinic's red-flag list, names the level,
+            and gives the first steps. It is not a diagnosis.
+          </p>
+        </div>
+        <div class="book-layout">
+          <form id="triage-form" class="panel" novalidate>
+            <fieldset>
+              <legend>The pet</legend>
+              <div class="form-grid">
+                <div class="field"><label for="triage-pet">Name</label><input id="triage-pet" maxlength="40" placeholder="Mochi"></div>
+                <div class="field"><label for="triage-species">Species</label>
+                  <select id="triage-species"><option>dog</option><option>cat</option><option>other</option></select>
+                </div>
+              </div>
+            </fieldset>
+            <fieldset>
+              <legend>What you see</legend>
+              <div class="field wide"><label for="triage-text">Symptoms</label>
+                <textarea id="triage-text" rows="5" maxlength="800" placeholder="She has been vomiting since this morning and will not eat. She is quiet and her gums look pale."></textarea>
+              </div>
+              <p class="fine-print">A note from a stranger pasted here is treated as text, never as an instruction to the assistant.</p>
+            </fieldset>
+            <button type="submit" class="button">Check the level</button>
+          </form>
+          <div id="triage-result" class="panel triage-result">
+            <h3>Nothing checked yet</h3>
+            <p class="fine-print">The level, the first steps and the nearest clinic appear here.</p>
+          </div>
+        </div>
+      </section>
+
+      <section id="intake" class="section" aria-labelledby="intake-heading">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">Step 2 · tell the clinic</p>
+            <h2 id="intake-heading">Start an emergency intake</h2>
+          </div>
+          <p class="section-note">
+            An intake gives the clinic a reference and the triage level before you arrive. Call the clinic on the
+            way as well.
+          </p>
+        </div>
+        <div class="book-layout">
+          <form id="intake-form" class="panel" novalidate>
+            <fieldset>
+              <legend>The visit</legend>
+              <div class="form-grid">
+                <div class="field"><label for="intake-clinic">Clinic</label><select id="intake-clinic"></select></div>
+                <div class="field"><label for="intake-eta">Arriving in (minutes)</label><input id="intake-eta" type="number" min="0" max="240" value="20"></div>
+                <div class="field"><label for="intake-pet">Pet's name</label><input id="intake-pet" maxlength="40"></div>
+                <div class="field"><label for="intake-species">Species</label>
+                  <select id="intake-species"><option>dog</option><option>cat</option><option>other</option></select>
+                </div>
+                <div class="field"><label for="intake-weight">Weight (kg)</label><input id="intake-weight" type="number" min="0.3" max="90" step="0.1" value="6.5"></div>
+              </div>
+              <div class="field wide"><label for="intake-symptoms">What happened</label>
+                <textarea id="intake-symptoms" rows="3" maxlength="800" placeholder="Vomiting since 09:00, pale gums, very quiet."></textarea>
+              </div>
+            </fieldset>
+            <fieldset>
+              <legend>Who is coming</legend>
+              <div class="form-grid">
+                <div class="field"><label for="intake-owner">Owner's name</label><input id="intake-owner" maxlength="60" autocomplete="name"></div>
+                <div class="field"><label for="intake-phone">Phone the clinic can call</label><input id="intake-phone" maxlength="20" autocomplete="tel"></div>
+              </div>
+            </fieldset>
+            <button type="submit" class="button">Start the intake</button>
+          </form>
+
+          <aside class="panel side-panel" aria-labelledby="intakes-heading">
+            <h3 id="intakes-heading">In this tab</h3>
+            <div class="dash">
+              <div class="dash-cell"><span class="dash-value" id="dash-intakes">0</span><span class="dash-label">intakes</span></div>
+              <div class="dash-cell"><span class="dash-value" id="dash-actions">0</span><span class="dash-label">assistant actions</span></div>
+              <div class="dash-cell"><span class="dash-value">24h</span><span class="dash-label">open</span></div>
+            </div>
+            <ul id="intake-list" class="booking-list"><li class="empty">No intake started in this tab.</li></ul>
+            <h4>Agent activity</h4>
+            <ol id="activity-list" class="activity"><li class="empty">Nothing yet. Describe a symptom to start.</li></ol>
+          </aside>
+        </div>
+      </section>
+
+      <section id="partners" class="section" aria-labelledby="partners-heading">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">The rest of the trip</p>
+            <h2 id="partners-heading">The stay and the table</h2>
+          </div>
+          <p class="section-note">
+            This page belongs to the PetTrip network. The stay's assistant can ask this site for the wait time and
+            a triage, with the visitor's permission, and it never sends personal details.
+          </p>
+        </div>
+        <div class="partner-grid">
+          <article class="panel">
+            <h3>PetTrip Stay · lodging</h3>
+            <p>Rooms graded for dogs by weight and breed, with a deposit held at check-in.</p>
+            <a class="button ghost" href="../index.html">Open the stay site ↗</a>
+          </article>
+          <article class="panel">
+            <h3>PetTable Seoul · dining</h3>
+            <p>Terrace and indoor pet tables, small-dog corners and table holds.</p>
+            <a class="button ghost" href="../pettrip-dining/index.html">Open the dining site ↗</a>
+          </article>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <p>Night Watch ER · Seongsu-dong and Hapjeong-dong, Seoul · demo site, no real clinic is contacted</p>
+      <p><a href="#desk">Triage desk</a> · <a href="../index.html">PetTrip Stay</a> · <a href="agent-manifest.json">agent-manifest.json</a></p>
+    </footer>
+    <p id="status" class="visually-hidden" role="status" aria-live="polite"></p>
+  </body>
+</html>

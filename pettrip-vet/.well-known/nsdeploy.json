@@ -1,0 +1,18 @@
+{
+  "protocol": "nsdeploy-link/v1",
+  "exports": [
+    {
+      "network": "pettrip_vet",
+      "front_man": "pettrip_vet_triage_nurse",
+      "aliases": [
+        "pettrip_vet",
+        "pettrip_vet_triage_nurse"
+      ],
+      "url": "pettrip_vet"
+    }
+  ],
+  "imports": [],
+  "link_updates": {
+    "mode": "browser-local"
+  }
+}

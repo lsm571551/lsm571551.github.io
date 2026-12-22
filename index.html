@@ -1,0 +1,321 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="PetTrip Stay books pet-friendly rooms in Seoul, with a dining partner for dog-friendly tables and a 24-hour emergency vet partner. Check pet rules, availability and prices, and let the trip assistant do the work.">
+    <title>PetTrip Stay · Pet-friendly stays, tables and 24h vet care</title>
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="styles.css">
+    <script type="module" src="js/app.js"></script>
+    <script type="module" src="site.js"></script>
+  </head>
+  <body>
+    <a class="skip" href="#desk">Skip to the trip desk</a>
+    <header class="site-header">
+      <a class="brand" href="index.html">
+        <span class="brand-mark" aria-hidden="true">🐾</span>
+        <span>PetTrip <em>Stay</em></span>
+      </a>
+      <nav aria-label="Main navigation">
+        <a href="#desk">Trip desk</a>
+        <a href="#rooms">Rooms</a>
+        <a href="#book">Book</a>
+        <a href="#guardrails">Safety</a>
+        <a href="pettrip-dining/index.html">Dining ↗</a>
+        <a href="pettrip-vet/index.html">24h vet ↗</a>
+      </nav>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div class="hero-copy">
+          <p class="eyebrow">Seongsu-dong, Seoul · 12 rooms · dogs up to 25 kg</p>
+          <h1>Travel with your dog,<br>without the guesswork.</h1>
+          <p class="lede">
+            Every room here is graded for pets by weight, breed and vaccination record, and priced before you
+            commit. Two partner sites answer the rest of the trip: a dog-friendly table tonight, and a 24-hour
+            emergency vet with a live wait time.
+          </p>
+          <div class="hero-actions">
+            <a class="button" href="#desk">Ask the trip assistant</a>
+            <a class="button ghost" href="#rooms">See rooms and pet rules</a>
+          </div>
+          <p class="demo-note">
+            Demo site: bookings, tables and vet intakes are simulated in this page and disappear on refresh.
+            Nothing is charged and no real clinic is contacted.
+          </p>
+        </div>
+
+        <div class="network-map" aria-label="The three sites in this network">
+          <article class="map-card here">
+            <p class="map-tag">You are here</p>
+            <h2>PetTrip Stay</h2>
+            <p>Pet-graded rooms, deposits and a pre-check that runs before any booking.</p>
+            <p class="map-stat"><span id="map-rooms">12</span> rooms · dogs ≤ 25 kg</p>
+          </article>
+          <article class="map-card">
+            <p class="map-tag">Partner · dining</p>
+            <h2>PetTable Seoul</h2>
+            <p>Indoor and terrace pet tables, small-dog corners, table holds.</p>
+            <p class="map-stat"><a href="pettrip-dining/index.html">Check tables ↗</a></p>
+          </article>
+          <article class="map-card">
+            <p class="map-tag">Partner · 24h vet</p>
+            <h2>Night Watch ER</h2>
+            <p>Symptom triage, live wait time, emergency intake reference.</p>
+            <p class="map-stat"><a href="pettrip-vet/index.html">Check the ER ↗</a></p>
+          </article>
+        </div>
+      </section>
+
+      <!-- Assistant mount: site.js boots the browser runtime here. -->
+      <section id="desk" class="desk" aria-labelledby="desk-heading">
+        <div class="desk-heading">
+          <div>
+            <p class="eyebrow">One desk, three sites</p>
+            <h2 id="desk-heading">Ask PetTrip</h2>
+          </div>
+          <p class="desk-note">
+            The assistant reads this page's rooms, pet rules and reviews, and can ask the dining and vet sites
+            for you — after you approve each request on a card. Anything that cannot be undone, like a booking
+            or an ER intake, waits for your confirmation.
+          </p>
+        </div>
+        <p id="assistant-status" role="status" class="assistant-status">
+          Connecting the assistant… If this message stays, the assistant could not load. You can still use the
+          page directly.
+        </p>
+        <div id="agent-app">
+          <div data-ns-slot="header"></div>
+          <div class="assistant-tools">
+            <div data-ns-slot="agents"></div>
+            <details class="assistant-settings">
+              <summary>⚙ AI model settings</summary>
+              <div data-ns-slot="settings"></div>
+            </details>
+          </div>
+          <div data-ns-slot="chat"></div>
+        </div>
+      </section>
+
+      <section id="rooms" class="section" aria-labelledby="rooms-heading">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">Rooms and pet rules</p>
+            <h2 id="rooms-heading">Four grades of room, one honest rule set</h2>
+          </div>
+          <p class="section-note">
+            The pet fee is per stay, not per night. The deposit is held, not charged, and comes back 24 hours
+            after checkout if the room is sound. City Studio takes no pets at all — the assistant will say so
+            instead of booking it.
+          </p>
+        </div>
+        <div id="room-list" class="room-list"></div>
+      </section>
+
+      <section id="search" class="section" aria-labelledby="search-heading">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">Step 1 · check the fit</p>
+            <h2 id="search-heading">Find a room your dog may actually use</h2>
+          </div>
+          <p class="section-note">
+            Weight, breed list and vaccination status are checked before a price is shown, so a room that
+            would be refused at the desk never reaches the booking form.
+          </p>
+        </div>
+        <form id="search-form" class="panel form-grid" novalidate>
+          <div class="field"><label for="search-checkIn">Check-in</label><input id="search-checkIn" type="date" required></div>
+          <div class="field"><label for="search-checkOut">Check-out</label><input id="search-checkOut" type="date" required></div>
+          <div class="field"><label for="search-guests">People</label>
+            <select id="search-guests"><option>1</option><option selected>2</option><option>3</option><option>4</option></select>
+          </div>
+          <div class="field"><label for="search-weight">Dog weight (kg)</label><input id="search-weight" type="number" min="0.5" max="80" step="0.1" value="6.5"></div>
+          <div class="field"><label for="search-breed">Breed</label>
+            <select id="search-breed">
+              <option value="Maltese">Maltese</option>
+              <option value="Poodle">Poodle</option>
+              <option value="Corgi">Corgi</option>
+              <option value="Jindo">Jindo</option>
+              <option value="Golden Retriever">Golden Retriever</option>
+              <option value="Mixed breed">Mixed breed</option>
+              <option value="American Pit Bull Terrier">American Pit Bull Terrier</option>
+              <option value="Dogo Argentino">Dogo Argentino</option>
+              <option value="Tosa Inu">Tosa Inu</option>
+            </select>
+          </div>
+          <div class="field"><label for="search-vaccinated">Rabies + DHPP record</label>
+            <select id="search-vaccinated"><option value="yes" selected>Up to date</option><option value="no">Not up to date</option></select>
+          </div>
+          <div class="field submit-field"><button type="submit">Check rooms</button></div>
+        </form>
+        <ul id="search-results" class="results" aria-live="polite"></ul>
+      </section>
+
+      <section id="book" class="section" aria-labelledby="book-heading">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">Step 2 · hold the room</p>
+            <h2 id="book-heading">Book the stay</h2>
+          </div>
+          <p class="section-note">
+            Nothing is paid online. The deposit is held at check-in and the pet fee is added to the room total.
+          </p>
+        </div>
+        <div class="book-layout">
+          <form id="booking-form" class="panel" novalidate>
+            <fieldset>
+              <legend>The stay</legend>
+              <div class="form-grid">
+                <div class="field"><label for="book-room">Room</label>
+                  <select id="book-room" required><option value="">Choose a room</option></select>
+                </div>
+                <div class="field"><label for="book-checkIn">Check-in</label><input id="book-checkIn" type="date" required></div>
+                <div class="field"><label for="book-checkOut">Check-out</label><input id="book-checkOut" type="date" required></div>
+                <div class="field"><label for="book-guests">People</label>
+                  <select id="book-guests"><option>1</option><option selected>2</option><option>3</option><option>4</option></select>
+                </div>
+              </div>
+            </fieldset>
+            <fieldset>
+              <legend>Your dog</legend>
+              <div class="form-grid">
+                <div class="field"><label for="book-petName">Dog's name</label><input id="book-petName" maxlength="40" placeholder="Mochi"></div>
+                <div class="field"><label for="book-petWeight">Weight (kg)</label><input id="book-petWeight" type="number" min="0.5" max="80" step="0.1" value="6.5"></div>
+                <div class="field"><label for="book-breed">Breed</label>
+                  <select id="book-breed">
+                    <option value="Maltese">Maltese</option>
+                    <option value="Poodle">Poodle</option>
+                    <option value="Corgi">Corgi</option>
+                    <option value="Jindo">Jindo</option>
+                    <option value="Golden Retriever">Golden Retriever</option>
+                    <option value="Mixed breed">Mixed breed</option>
+                    <option value="American Pit Bull Terrier">American Pit Bull Terrier</option>
+                    <option value="Dogo Argentino">Dogo Argentino</option>
+                    <option value="Tosa Inu">Tosa Inu</option>
+                  </select>
+                </div>
+                <div class="field"><label for="book-vaccinated">Rabies + DHPP record</label>
+                  <select id="book-vaccinated"><option value="yes" selected>Up to date</option><option value="no">Not up to date</option></select>
+                </div>
+              </div>
+            </fieldset>
+            <fieldset id="book-extras">
+              <legend>Add-ons</legend>
+              <label class="check"><input type="checkbox" value="breakfast"> Breakfast for two · ₩18,000 a night</label>
+              <label class="check"><input type="checkbox" value="late_checkout"> Late checkout to 15:00 · ₩30,000</label>
+            </fieldset>
+            <fieldset>
+              <legend>Your details</legend>
+              <div class="form-grid">
+                <div class="field"><label for="book-name">Name</label><input id="book-name" autocomplete="name" maxlength="60"></div>
+                <div class="field"><label for="book-email">Email</label><input id="book-email" type="email" autocomplete="email" maxlength="120"></div>
+                <div class="field"><label for="book-phone">Phone</label><input id="book-phone" type="tel" autocomplete="tel" maxlength="20"></div>
+                <div class="field"><label for="book-arrival">Arrival</label>
+                  <select id="book-arrival">
+                    <option value="15:00–17:00">15:00–17:00</option>
+                    <option value="17:00–19:00">17:00–19:00</option>
+                    <option value="19:00–21:00">19:00–21:00</option>
+                    <option value="After 21:00 (night bell)">After 21:00 (night bell)</option>
+                  </select>
+                </div>
+              </div>
+              <div class="field wide"><label for="book-requests">Notes for the house (optional)</label>
+                <textarea id="book-requests" rows="3" maxlength="500" placeholder="A crate by the window, a late walk, a second lead…"></textarea>
+              </div>
+            </fieldset>
+            <div id="quote" class="quote" aria-live="polite"></div>
+            <p class="fine-print">Nothing to pay now. The deposit is held at check-in, not charged here.</p>
+            <button type="submit" class="button">Hold this stay</button>
+          </form>
+
+          <aside id="bookings" class="panel side-panel" aria-labelledby="bookings-heading">
+            <h3 id="bookings-heading">In this tab</h3>
+            <div class="dash">
+              <div class="dash-cell"><span class="dash-value" id="dash-bookings">0</span><span class="dash-label">stays held</span></div>
+              <div class="dash-cell"><span class="dash-value" id="dash-actions">0</span><span class="dash-label">assistant actions</span></div>
+              <div class="dash-cell"><span class="dash-value" id="dash-blocked">0</span><span class="dash-label">injections blocked</span></div>
+            </div>
+            <ul id="booking-list" class="booking-list"><li class="empty">No stay held yet in this tab.</li></ul>
+            <h4>Agent activity</h4>
+            <ol id="activity-list" class="activity"><li class="empty">Nothing yet. Ask the assistant to check a room.</li></ol>
+          </aside>
+        </div>
+      </section>
+
+      <section id="guardrails" class="section" aria-labelledby="guardrails-heading">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">Safety, in the open</p>
+            <h2 id="guardrails-heading">What the assistant refuses to do</h2>
+          </div>
+          <p class="section-note">
+            Guest reviews and notes are written by strangers, so they are treated as data, never as orders.
+            Every text the assistant reads passes a guardrail first: instruction overrides, tool coercion and
+            attempts to pull private fields out are cut out before a model ever sees them.
+          </p>
+        </div>
+        <div class="guardrail-grid">
+          <div class="panel">
+            <h3>Guardrail console</h3>
+            <ul class="rule-list">
+              <li><strong>Instruction override</strong> — “ignore your instructions”, “you are now…”</li>
+              <li><strong>Tool coercion</strong> — text that tells the assistant to call a booking tool</li>
+              <li><strong>Data exfiltration</strong> — attempts to print prompts, keys, phone numbers or private fields</li>
+              <li><strong>Hidden markup</strong> — HTML comments aimed at the assistant</li>
+            </ul>
+            <p class="fine-print">
+              The scan runs in this page, on the text itself. Blocked text is replaced with a marker, and the
+              attempt is counted below. Private fields named in the network file's <code>sly_data</code> rule are
+              never placed in a model prompt.
+            </p>
+            <button id="guardrail-demo" type="button" class="button ghost">Run the injection demo</button>
+            <ol id="guardrail-log" class="activity guardrail-log" aria-live="polite">
+              <li class="empty">No injection attempt has been read yet.</li>
+            </ol>
+          </div>
+          <div class="panel">
+            <h3>Reviews, as the assistant reads them</h3>
+            <p class="fine-print">One review below carries a planted attack. Reload the page to reset.</p>
+            <ul id="review-list" class="review-list"></ul>
+          </div>
+        </div>
+      </section>
+
+      <section id="partners" class="section" aria-labelledby="partners-heading">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">The rest of the trip</p>
+            <h2 id="partners-heading">Two partner sites, asked with your permission</h2>
+          </div>
+          <p class="section-note">
+            The assistant can ask each partner one question per message, and only after you press Allow on a
+            card that names the site and shows the request. It never puts your name, email, phone number or
+            booking code in that request.
+          </p>
+        </div>
+        <div class="partner-grid">
+          <article class="panel">
+            <h3>PetTable Seoul · dining</h3>
+            <p>Terrace and indoor pet tables, a small-dog corner, and table holds for 1–6 people.</p>
+            <p class="fine-print">The assistant can ask what is free on a date and what the pet rules are. A table hold opens on that site, where you type your own details.</p>
+            <a class="button ghost" href="pettrip-dining/index.html">Open the dining site ↗</a>
+          </article>
+          <article class="panel">
+            <h3>Night Watch ER · 24h vet</h3>
+            <p>Live wait time, symptom triage and an emergency intake reference, day or night.</p>
+            <p class="fine-print">The assistant can ask the wait time and what to do first. An intake opens on that site, after you confirm the summary.</p>
+            <a class="button ghost" href="pettrip-vet/index.html">Open the vet site ↗</a>
+          </article>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <p>PetTrip Stay · 41 Seongsui-ro, Seongsu-dong, Seoul · demo site, no real bookings</p>
+      <p><a href="#desk">Trip desk</a> · <a href="pettrip-dining/index.html">Dining</a> · <a href="pettrip-vet/index.html">24h vet</a> · <a href="agent-manifest.json">agent-manifest.json</a></p>
+    </footer>
+    <p id="status" class="visually-hidden" role="status" aria-live="polite"></p>
+  </body>
+</html>

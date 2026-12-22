@@ -1,0 +1,18 @@
+{
+  "protocol": "nsdeploy-link/v1",
+  "exports": [
+    {
+      "network": "pettrip_stay",
+      "front_man": "pettrip_stay_concierge",
+      "aliases": [
+        "pettrip_stay",
+        "pettrip_stay_concierge"
+      ],
+      "url": "pettrip_stay"
+    }
+  ],
+  "imports": [],
+  "link_updates": {
+    "mode": "browser-local"
+  }
+}

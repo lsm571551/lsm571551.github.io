@@ -1,0 +1,223 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="PetTable Seoul holds pet-friendly tables at three dining rooms in Seoul, with each venue's dog weight limit and seats checked before a table is held. Linked with PetTrip Stay and Night Watch ER.">
+    <title>PetTable Seoul · Pet-friendly tables, checked before they are held</title>
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="styles.css">
+    <script type="module" src="js/app.js"></script>
+    <script type="module" src="site.js"></script>
+  </head>
+  <body>
+    <a class="skip" href="#desk">Skip to the front desk</a>
+    <header class="site-header">
+      <a class="brand" href="index.html">
+        <span class="brand-mark" aria-hidden="true">🍽</span>
+        <span>PetTable <em>Seoul</em></span>
+      </a>
+      <nav aria-label="Main navigation">
+        <a href="#desk">Front desk</a>
+        <a href="#venues">Venues</a>
+        <a href="#search">Seats</a>
+        <a href="#hold">Hold a table</a>
+        <a href="../index.html">PetTrip Stay ↗</a>
+        <a href="../pettrip-vet/index.html">24h vet ↗</a>
+      </nav>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div class="hero-copy">
+          <p class="eyebrow">Sinsa-dong · three dining rooms · dogs up to 20 kg</p>
+          <h1>A table for you<br>and the dog.</h1>
+          <p class="lede">
+            Each room states its own dog weight limit, how many dogs a table takes and where they sit. The page
+            checks the party against those rules before a table is held, so nobody is turned away at the door.
+          </p>
+          <div class="hero-actions">
+            <a class="button" href="#desk">Ask the front desk</a>
+            <a class="button ghost" href="#search">Find seats</a>
+          </div>
+          <p class="demo-note">
+            Demo site: tables are simulated in this page and disappear on refresh. No venue is contacted and no
+            card is taken.
+          </p>
+        </div>
+        <div class="network-map" aria-label="This site and its partners">
+          <article class="map-card here">
+            <p class="map-tag">You are here</p>
+            <h2>PetTable Seoul</h2>
+            <p>Three rooms, pet seating rules, table holds.</p>
+            <p class="map-stat">Dogs ≤ 20 kg · 1–2 dogs a table</p>
+          </article>
+          <article class="map-card">
+            <p class="map-tag">Partner · stay</p>
+            <h2>PetTrip Stay</h2>
+            <p>Rooms graded for dogs, deposits held at check-in.</p>
+            <p class="map-stat"><a href="../index.html">Check rooms ↗</a></p>
+          </article>
+          <article class="map-card">
+            <p class="map-tag">Partner · 24h vet</p>
+            <h2>Night Watch ER</h2>
+            <p>Symptom triage, wait time, emergency intake.</p>
+            <p class="map-stat"><a href="../pettrip-vet/index.html">Check the ER ↗</a></p>
+          </article>
+        </div>
+      </section>
+
+      <section id="desk" class="desk" aria-labelledby="desk-heading">
+        <div class="desk-heading">
+          <div>
+            <p class="eyebrow">PetTable front desk</p>
+            <h2 id="desk-heading">Ask PetTable</h2>
+          </div>
+          <p class="desk-note">
+            The assistant reads the three venues, their pet rules and the seats left, and holds a table for you.
+            A hold asks for your confirmation first, and the pet rules are checked again before it is made.
+          </p>
+        </div>
+        <p id="assistant-status" role="status" class="assistant-status">
+          Connecting the assistant… If this message stays, the assistant could not load. You can still check
+          seats and hold a table on the page.
+        </p>
+        <div id="agent-app">
+          <div data-ns-slot="header"></div>
+          <div class="assistant-tools">
+            <div data-ns-slot="agents"></div>
+            <details class="assistant-settings">
+              <summary>⚙ AI model settings</summary>
+              <div data-ns-slot="settings"></div>
+            </details>
+          </div>
+          <div data-ns-slot="chat"></div>
+        </div>
+      </section>
+
+      <section id="venues" class="section" aria-labelledby="venues-heading">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">Where dogs sit</p>
+            <h2 id="venues-heading">Three rooms, three different rules</h2>
+          </div>
+          <p class="section-note">
+            A small-dog corner is not a terrace. The page keeps each room's rule apart, and the assistant quotes
+            the room's own reason when a party does not fit.
+          </p>
+        </div>
+        <div id="venue-list" class="room-list"></div>
+      </section>
+
+      <section id="search" class="section" aria-labelledby="search-heading">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">Step 1 · seats</p>
+            <h2 id="search-heading">Find seats that fit the dog</h2>
+          </div>
+          <p class="section-note">Late sittings on Friday and Saturday are usually gone; the page says so.</p>
+        </div>
+        <form id="search-form" class="panel form-grid" novalidate>
+          <div class="field"><label for="search-date">Date</label><input id="search-date" type="date" required></div>
+          <div class="field"><label for="search-time">Time (optional)</label>
+            <select id="search-time">
+              <option value="">Any sitting</option>
+              <option>11:30</option><option>12:00</option><option>17:30</option><option>18:00</option><option>19:30</option><option>20:00</option>
+            </select>
+          </div>
+          <div class="field"><label for="search-party">People</label>
+            <select id="search-party"><option>1</option><option selected>2</option><option>3</option><option>4</option><option>5</option><option>6</option></select>
+          </div>
+          <div class="field"><label for="search-dogs">Dogs</label>
+            <select id="search-dogs"><option>0</option><option selected>1</option><option>2</option></select>
+          </div>
+          <div class="field"><label for="search-weight">Dog weight (kg)</label><input id="search-weight" type="number" min="0.5" max="60" step="0.1" value="6.5"></div>
+          <div class="field"><label for="search-venue">Venue</label><select id="search-venue"></select></div>
+          <div class="field submit-field"><button type="submit">Find seats</button></div>
+        </form>
+        <ul id="search-results" class="results" aria-live="polite"></ul>
+      </section>
+
+      <section id="hold" class="section" aria-labelledby="hold-heading">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">Step 2 · hold it</p>
+            <h2 id="hold-heading">Hold a table</h2>
+          </div>
+          <p class="section-note">The table is held for 15 minutes past the time. No card is taken.</p>
+        </div>
+        <div class="book-layout">
+          <form id="hold-form" class="panel" novalidate>
+            <fieldset>
+              <legend>The table</legend>
+              <div class="form-grid">
+                <div class="field"><label for="hold-venue">Venue</label><select id="hold-venue" required></select></div>
+                <div class="field"><label for="hold-date">Date</label><input id="hold-date" type="date" required></div>
+                <div class="field"><label for="hold-time">Time</label><select id="hold-time" required></select></div>
+                <div class="field"><label for="hold-party">People</label>
+                  <select id="hold-party"><option>1</option><option selected>2</option><option>3</option><option>4</option><option>5</option><option>6</option></select>
+                </div>
+              </div>
+            </fieldset>
+            <fieldset>
+              <legend>Dogs at the table</legend>
+              <div class="form-grid">
+                <div class="field"><label for="hold-dogs">Dogs</label><select id="hold-dogs"><option>0</option><option selected>1</option><option>2</option></select></div>
+                <div class="field"><label for="hold-weight">Dog weight (kg)</label><input id="hold-weight" type="number" min="0.5" max="60" step="0.1" value="6.5"></div>
+                <div class="field"><label for="hold-name">Name</label><input id="hold-name" maxlength="60" autocomplete="name"></div>
+                <div class="field"><label for="hold-phone">Phone</label><input id="hold-phone" maxlength="20" autocomplete="tel"></div>
+              </div>
+              <div class="field wide"><label for="hold-notes">Anything the room should know</label>
+                <textarea id="hold-notes" rows="3" maxlength="300" placeholder="A high chair, a corner table, a nervous rescue dog…"></textarea>
+              </div>
+            </fieldset>
+            <button type="submit" class="button">Hold the table</button>
+          </form>
+
+          <aside class="panel side-panel" aria-labelledby="holds-heading">
+            <h3 id="holds-heading">In this tab</h3>
+            <div class="dash">
+              <div class="dash-cell"><span class="dash-value" id="dash-holds">0</span><span class="dash-label">tables held</span></div>
+              <div class="dash-cell"><span class="dash-value" id="dash-actions">0</span><span class="dash-label">assistant actions</span></div>
+              <div class="dash-cell"><span class="dash-value">15</span><span class="dash-label">minutes held</span></div>
+            </div>
+            <ul id="hold-list" class="booking-list"><li class="empty">No table held yet in this tab.</li></ul>
+            <h4>Agent activity</h4>
+            <ol id="activity-list" class="activity"><li class="empty">Nothing yet. Ask the assistant for a table.</li></ol>
+          </aside>
+        </div>
+      </section>
+
+      <section id="partners" class="section" aria-labelledby="partners-heading">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">The rest of the trip</p>
+            <h2 id="partners-heading">The stay and the vet</h2>
+          </div>
+          <p class="section-note">
+            This page belongs to the PetTrip network: a pet-graded stay, this table, and a 24-hour emergency vet.
+            The stay's assistant can ask this site for seats, with the visitor's permission.
+          </p>
+        </div>
+        <div class="partner-grid">
+          <article class="panel">
+            <h3>PetTrip Stay · lodging</h3>
+            <p>Rooms graded by dog weight, breed and vaccination record, with a deposit held at check-in.</p>
+            <a class="button ghost" href="../index.html">Open the stay site ↗</a>
+          </article>
+          <article class="panel">
+            <h3>Night Watch ER · 24h vet</h3>
+            <p>Live wait time, symptom triage and an emergency intake reference, day or night.</p>
+            <a class="button ghost" href="../pettrip-vet/index.html">Open the vet site ↗</a>
+          </article>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <p>PetTable Seoul · 18 Eonju-ro 9-gil, Sinsa-dong, Seoul · demo site, no real tables</p>
+      <p><a href="#desk">Front desk</a> · <a href="../index.html">PetTrip Stay</a> · <a href="agent-manifest.json">agent-manifest.json</a></p>
+    </footer>
+    <p id="status" class="visually-hidden" role="status" aria-live="polite"></p>
+  </body>
+</html>

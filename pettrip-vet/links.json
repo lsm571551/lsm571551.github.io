@@ -1,0 +1,8 @@
+{
+  "version": 1,
+  "networks": {
+    "pettrip_vet": {
+      "pettrip_stay": "https://lsm571551.github.io/pettrip_stay"
+    }
+  }
+}

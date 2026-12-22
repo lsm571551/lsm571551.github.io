@@ -1,0 +1,81 @@
+{
+  "brand": "PetTable Seoul Assistant",
+  "networks": [
+    {
+      "name": "pettrip_dining",
+      "front_man": "pettrip_dining_host",
+      "hocon": "./pettrip_dining.network.json",
+      "description": "Find pet-friendly tables at three Seoul dining rooms, check each room's dog rules, and hold a table.",
+      "tags": [
+        "agentified-website",
+        "pet-travel",
+        "multi-site"
+      ],
+      "sample_queries": [
+        "Do you have a table for two and a 7 kg dog tomorrow at seven?",
+        "My dog is 12 kg. Which of your rooms can seat us on Saturday?",
+        "What is on the dog menu at Hanok Table?",
+        "Hold a table at Bistro Mosu for two people and one dog at 18:00. I'm Jiwon, 010-2345-6789.",
+        "Can you book Café Onda for four people and two dogs?"
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://api.otari.ai/api/v1",
+    "mock": false,
+    "byok_router": "https://api.otari.ai/api/v1"
+  },
+  "allowed_peers": [],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "This site makes no partner calls. It is called by PetTrip Stay, and its read actions run in the caller's browser."
+  },
+  "agent_mcp": {
+    "protocol": "nsdeploy-agent-mcp/v1",
+    "network": "pettrip_dining",
+    "front_man": "pettrip_dining_host",
+    "available": false,
+    "reason": "This is a static bundle; a public MCP facade requires an application host."
+  },
+  "theme": {
+    "primary": "#a8601c"
+  },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [
+      {
+        "network": "pettrip_dining",
+        "front_man": "pettrip_dining_host",
+        "aliases": [
+          "pettrip_dining",
+          "pettrip_dining_host"
+        ],
+        "url": "pettrip_dining"
+      }
+    ],
+    "imports": [],
+    "link_updates": {
+      "mode": "browser-local"
+    }
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": false,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "public_mcp_facade": false
+  },
+  "actions": {
+    "version": 1,
+    "module": "./site-actions.js",
+    "bridge": "./bridge/action-bridge.html",
+    "agentTools": [
+      "get_dining_state",
+      "search_tables",
+      "get_dog_menu",
+      "hold_table"
+    ]
+  }
+}

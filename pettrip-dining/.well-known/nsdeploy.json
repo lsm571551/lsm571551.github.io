@@ -1,0 +1,18 @@
+{
+  "protocol": "nsdeploy-link/v1",
+  "exports": [
+    {
+      "network": "pettrip_dining",
+      "front_man": "pettrip_dining_host",
+      "aliases": [
+        "pettrip_dining",
+        "pettrip_dining_host"
+      ],
+      "url": "pettrip_dining"
+    }
+  ],
+  "imports": [],
+  "link_updates": {
+    "mode": "browser-local"
+  }
+}

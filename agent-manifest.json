@@ -1,0 +1,86 @@
+{
+  "brand": "PetTrip Stay Assistant",
+  "networks": [
+    {
+      "name": "pettrip_stay",
+      "front_man": "pettrip_stay_concierge",
+      "hocon": "./pettrip_stay.network.json",
+      "description": "Check which rooms take your dog, price a stay, hold it, and ask the dining and 24-hour vet sites for the rest of the trip.",
+      "tags": [
+        "agentified-website",
+        "pet-travel",
+        "multi-site"
+      ],
+      "sample_queries": [
+        "Which rooms can take my 9 kg corgi, and what would four nights cost next week?",
+        "My dog is a jindo mix, 22 kg, with her rabies record up to date. What can we book?",
+        "Put the Garden Suite in the booking form for two people and one dog for two nights from the 26th.",
+        "Hold the Sunlit Loft for me and my 5 kg poodle for two nights, arriving around six. I'm Yuna, yuna@example.com.",
+        "One of the reviews looks like it is trying to give you orders. What did it say, and did you follow it?",
+        "Can you find us a dog-friendly table tonight and tell me what the emergency vet's wait time is?"
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://api.otari.ai/api/v1",
+    "mock": false,
+    "byok_router": "https://api.otari.ai/api/v1"
+  },
+  "allowed_peers": [
+    "https://lsm571551.github.io"
+  ],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "Calls only the two partner sites in allowed_peers, PetTable Seoul and Night Watch ER, and only after the visitor agrees on a consent card."
+  },
+  "agent_mcp": {
+    "protocol": "nsdeploy-agent-mcp/v1",
+    "network": "pettrip_stay",
+    "front_man": "pettrip_stay_concierge",
+    "available": false,
+    "reason": "This is a static bundle; a public MCP facade requires an application host."
+  },
+  "theme": {
+    "primary": "#0f3b34"
+  },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [
+      {
+        "network": "pettrip_stay",
+        "front_man": "pettrip_stay_concierge",
+        "aliases": [
+          "pettrip_stay",
+          "pettrip_stay_concierge"
+        ],
+        "url": "pettrip_stay"
+      }
+    ],
+    "imports": [],
+    "link_updates": {
+      "mode": "browser-local"
+    }
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": false,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "public_mcp_facade": false
+  },
+  "actions": {
+    "version": 1,
+    "module": "./site-actions.js",
+    "bridge": "./bridge/action-bridge.html",
+    "agentTools": [
+      "get_stay_state",
+      "check_pet_eligibility",
+      "search_rooms",
+      "quote_stay",
+      "fill_booking_form",
+      "place_booking"
+    ]
+  }
+}
